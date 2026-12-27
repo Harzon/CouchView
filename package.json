@@ -1,0 +1,7 @@
+{
+  "name": "tv-home",
+  "productName": "TV Home",
+  "version": "1.15.0",
+  "description": "A TV-style home screen for Windows with controller support and dark mode",
+  "main": "main.js"
+}

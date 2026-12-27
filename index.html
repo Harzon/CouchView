@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; connect-src 'self' https://api.unsplash.com; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>TV Home</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="wall" aria-hidden="true"></div>
+  <div id="shade" aria-hidden="true"></div>
+  <div id="ring" aria-hidden="true"></div>
+
+  <div id="home">
+    <header class="top">
+      <div class="when">
+        <div id="greet" class="greet">GOOD EVENING</div>
+        <div id="clock" class="clock">00:00</div>
+        <div id="date" class="date"></div>
+      </div>
+      <div class="pills">
+        <button class="pill resume" id="btnResume" data-nav hidden><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg><span id="resumeName">Resume</span></button>
+        <button class="pill exit" id="btnExitBg" data-nav hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span id="exitBgLabel">Exit</span></button>
+        <button class="pill" id="btnApps" data-nav aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg><span>Apps</span></button>
+        <button class="pill" id="btnGames" data-nav aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4v1.5a3 3 0 0 1-5.4 1.8L14.5 14h-5l-1.1 1.3A3 3 0 0 1 3 13.5V12a4 4 0 0 1 4-4z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="16" cy="11" r=".6"/><circle cx="17.5" cy="13" r=".6"/></svg><span>Games</span></button>
+        <button class="pill" id="btnUser" data-nav title="Switch user"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span id="userName">User 1</span></button>
+        <button class="pill" id="btnSettings" data-nav><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>
+      </div>
+    </header>
+
+    <section class="shelf">
+      <h1 id="appTitle" class="app-title">&nbsp;</h1>
+      <div id="row" class="row"></div>
+    </section>
+
+    <footer class="hints">
+      <span id="credit" class="credit"></span>
+      <span id="padName" class="pad-name"></span>
+      <span id="hintResume" hidden><b class="g gm">Xbox</b>Back to app</span>
+      <span><b class="g gm gw">LB</b><b class="g gm gw">RB</b>Apps / Games</span>
+      <span><b class="g ga">A</b>Open</span>
+      <span><b class="g gb">B</b>Back</span>
+      <span><b class="g gx">X</b>Search</span>
+      <span><b class="g gm">≡</b>Settings</span>
+    </footer>
+  </div>
+
+  <!-- Settings -->
+  <div id="settings" class="overlay side" hidden>
+    <div class="panel">
+      <button data-nav id="setBack" hidden>‹ Back</button>
+      <h2 id="settingsTitle">Settings</h2>
+
+
+      <div class="group">
+        <div class="label">Appearance</div>
+        <div class="seg" id="segTheme">
+          <button data-nav data-v="light">☀ Light</button>
+          <button data-nav data-v="dark">☾ Dark</button>
+          <button data-nav data-v="auto">Auto</button>
+        </div>
+      </div>
+
+      <div class="group collapsible" id="audioGroup">
+        <button class="group-head" data-nav aria-expanded="false"><span>Sound output</span><i class="chev" aria-hidden="true"></i></button>
+        <div class="group-body" hidden>
+          <div class="seg col" id="segAudio"></div>
+          <div class="note" id="audioNote">Changes the Windows sound output.</div>
+        </div>
+      </div>
+
+      <div class="group collapsible">
+        <button class="group-head" data-nav aria-expanded="false"><span>Apps</span><i class="chev" aria-hidden="true"></i></button>
+        <div class="group-body" hidden>
+          <div id="appList" class="app-list"></div>
+          <button class="wide" data-nav id="btnAddApp">＋ Add an app</button>
+          <button class="wide subtle" data-nav id="btnReset">Restore default apps</button>
+        </div>
+      </div>
+
+      <div class="group collapsible">
+        <button class="group-head" data-nav aria-expanded="false"><span>User profiles</span><i class="chev" aria-hidden="true"></i></button>
+        <div class="group-body" hidden>
+          <button class="wide" data-nav id="userSwitch">Switch user</button>
+          <button class="wide" data-nav id="userRename">Rename this user</button>
+          <button class="wide" data-nav id="userDef2"></button>
+          <button class="wide danger" data-nav id="userDel">Delete this user</button>
+          <div class="note">Each user has their own apps, look, sound and controller settings.</div>
+        </div>
+      </div>
+
+      <div class="group collapsible" id="xboxGroup">
+        <button class="group-head" data-nav aria-expanded="false"><span>Controller settings</span><i class="chev" aria-hidden="true"></i></button>
+        <div class="group-body" hidden>
+          <div class="label">Detected controllers</div>
+          <div id="padList" aria-live="polite"></div>
+          <div class="note">Press any button on a controller if it is not listed.</div>
+          <div class="label" style="margin-top:22px">Xbox button</div>
+          <button class="wide toggle" data-nav id="btnPadMenu" aria-pressed="true" hidden><span>In-game menu</span><i class="sw"></i></button>
+          <div class="note" id="padMenuNote" hidden>On: one press in a game or app started from TV Home pauses it and shows the menu. Off: one press only opens TV Home.</div>
+          <button class="wide" data-nav id="xboxProfile" hidden></button>
+          <div class="note">Press twice to switch and open TV Home; press twice again to switch back.</div>
+          <div class="label" style="margin-top:22px">Scrolling speed when held</div>
+          <div class="seg" id="segPadSpeed">
+            <button data-nav data-v="slow">Slow</button>
+            <button data-nav data-v="normal">Normal</button>
+            <button data-nav data-v="fast">Fast</button>
+          </div>
+          <div class="label" style="margin-top:22px">Stick sensitivity</div>
+          <div class="seg" id="segPadStick">
+            <button data-nav data-v="low">Low</button>
+            <button data-nav data-v="normal">Normal</button>
+            <button data-nav data-v="high">High</button>
+          </div>
+          <div class="note">Choose Low if the selection moves by itself.</div>
+        </div>
+      </div>
+
+      <div class="group collapsible" id="scrGroup" hidden>
+        <button class="group-head" data-nav aria-expanded="false"><span>Screen profiles</span><i class="chev" aria-hidden="true"></i></button>
+        <div class="group-body" hidden>
+          <div id="scrList"></div>
+          <button class="wide primary" data-nav id="scrEdit">Edit screens…</button>
+          <div class="note">Arrange, resize and save your screens. Press a profile above to switch to it.</div>
+        </div>
+      </div>
+
+      <div class="group collapsible">
+        <button class="group-head" data-nav aria-expanded="false"><span>System</span><i class="chev" aria-hidden="true"></i></button>
+        <div class="group-body" hidden>
+          <div class="label">Language</div>
+        <button class="wide" data-nav id="langHead" aria-expanded="false" aria-controls="langDrop"><span id="langName"></span><i class="chev" aria-hidden="true"></i></button>
+        <div class="drop" id="langDrop" inert>
+          <div class="seg col" id="segLang">
+            <button data-nav data-v="en">English</button>
+            <button data-nav data-v="ar">العربية</button>
+            <button data-nav data-v="fr">Français</button>
+            <button data-nav data-v="es">Español</button>
+            <button data-nav data-v="de">Deutsch</button>
+            <button data-nav data-v="tr">Türkçe</button>
+            <button data-nav data-v="ru">Русский</button>
+          </div>
+        </div>
+          <div class="label" style="margin-top:22px">Wallpaper</div>
+        <button class="wide" data-nav id="btnShuffle"><span>New random wallpaper</span><span aria-hidden="true">↻</span></button>
+        <label class="field keyfield"><span>Unsplash access key (optional)</span>
+          <input id="unsplashKey" data-nav type="password" placeholder="Paste your key here" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="note">Optional. A free key from unsplash.com/developers unlocks more photos.</div>
+          <div class="label" style="margin-top:22px">Default browser</div>
+        <div class="seg wrap" id="segBrowser">
+          <button data-nav data-v="default">System default</button>
+          <button data-nav data-v="chrome">Chrome</button>
+          <button data-nav data-v="edge">Edge</button>
+          <button data-nav data-v="firefox">Firefox</button>
+          <button data-nav data-v="brave">Brave</button>
+          <button data-nav data-v="custom" id="btnBrowserOther">Other…</button>
+        </div>
+        <div class="note" id="browserNote"></div>
+          <div class="label" style="margin-top:22px">General</div>
+        
+        <button class="wide toggle" data-nav id="btnMotion"><span>Animations</span><i class="sw"></i></button>
+        <button class="wide toggle" data-nav id="btnSound"><span>Sound effects</span><i class="sw"></i></button>
+        <div class="seg" id="segClock">
+          <button data-nav data-v="24">24-hour</button>
+          <button data-nav data-v="12">12-hour</button>
+        </div>
+        <button class="wide toggle" data-nav id="btnStartup"><span>Open TV Home when Windows starts</span><i class="sw"></i></button>
+        <button class="wide toggle" data-nav id="btnTrayStartup"><span>Start with Windows in the tray</span><i class="sw"></i></button>
+        <button class="wide" data-nav id="btnSetup">Run setup again</button>
+        <button class="wide" data-nav id="btnFull">Toggle full screen (F11)</button>
+        </div>
+      </div>
+
+      <div class="set-foot">
+        <button class="wide tray-btn" data-nav id="btnTray">Close to tray</button>
+        <button class="wide danger" data-nav id="btnQuit">Exit TV Home</button>
+        <button class="wide" data-nav id="btnShutdown">Shut down PC</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- User profiles -->
+  <div id="setup" class="overlay" hidden>
+    <div class="panel setup">
+      <div class="setup-left">
+        <div class="setup-kicker">First-time setup</div>
+        <h2 id="suTitle"></h2>
+        <section class="setup-page" data-title="Language Setup" hidden>
+          <div class="setup-label">Choose language</div>
+            <button data-nav class="row" data-lang="en">English</button>
+            <button data-nav class="row" data-lang="ar">العربية</button>
+            <button data-nav class="row" data-lang="es">Español</button>
+            <button data-nav class="row" data-lang="fr">Français</button>
+            <button data-nav class="row" data-lang="de">Deutsch</button>
+            <button data-nav class="row" data-lang="tr">Türkçe</button>
+            <button data-nav class="row" data-lang="ru">Русский</button>
+        </section>
+        <section class="setup-page" data-title="Controller Setup" hidden>
+          <div class="setup-label">In-game menu</div>
+          <button data-nav class="row toggle" id="suMenu" aria-pressed="false"><span>In-game menu</span><i class="sw" aria-hidden="true"></i></button>
+          <div class="setup-label">Scrolling speed when held</div>
+          <div class="pair trio"><button data-nav class="row" data-pad="segPadSpeed" data-v="slow">Slow</button><button data-nav class="row" data-pad="segPadSpeed" data-v="normal">Normal</button><button data-nav class="row" data-pad="segPadSpeed" data-v="fast">Fast</button></div>
+          <div class="setup-label">Stick sensitivity</div>
+          <div class="pair trio"><button data-nav class="row" data-pad="segPadStick" data-v="low">Low</button><button data-nav class="row" data-pad="segPadStick" data-v="normal">Normal</button><button data-nav class="row" data-pad="segPadStick" data-v="high">High</button></div>
+        </section>
+        <section class="setup-page" data-title="Screen Profile Setup" hidden>
+          <div class="setup-label">Your screen profiles</div>
+          <div id="suScreens"></div>
+          <button data-nav class="row" id="suNewScreen">+ Create a profile</button>
+        </section>
+        <section class="setup-page" data-title="Display Setup" hidden>
+          <div class="setup-label">Appearance</div>
+          <button data-nav class="row" data-theme-v="dark">☾ Dark</button>
+          <button data-nav class="row" data-theme-v="light">☀ Light</button>
+          <button data-nav class="row" data-theme-v="auto">Auto</button>
+          <div class="setup-label">Clock</div>
+          <div class="pair"><button data-nav class="row" data-clock="24">24-hour</button><button data-nav class="row" data-clock="12">12-hour</button></div>
+        </section>
+        <section class="setup-page" data-title="Startup Setup" hidden>
+          <div class="setup-label">Sound and startup</div>
+          <button data-nav class="row toggle" id="suSound" aria-pressed="false"><span>Sound effects</span><i class="sw" aria-hidden="true"></i></button>
+          <div id="suStartup">
+          <button data-nav class="row toggle" id="suOpen" aria-pressed="false"><span>Open TV Home when Windows starts</span><i class="sw" aria-hidden="true"></i></button>
+          <button data-nav class="row toggle" id="suTray" aria-pressed="false"><span>Start with Windows in the tray</span><i class="sw" aria-hidden="true"></i></button>
+          </div>
+        </section>
+        <section class="setup-page" data-title="Setup complete" hidden>
+          <div class="setup-label">Controls</div>
+          <dl class="setup-keys">
+            <dt>A</dt><dd>Open</dd>
+            <dt>B</dt><dd>Back</dd>
+            <dt>X</dt><dd>Search</dd>
+            <dt>≡</dt><dd>Settings</dd>
+            <dt>LB RB</dt><dd>Apps / Games</dd>
+          </dl>
+        </section>
+      </div>
+      <div class="setup-right">
+        <div class="setup-msg" hidden><h3>Hello!</h3><p>Welcome. Press Continue to set up your TV.</p></div>
+        <div class="setup-msg" hidden><h3>In-game menu</h3><p>Press the Xbox button in a game or app started from TV Home to pause it, then resume, go Home or exit.</p></div>
+        <div class="setup-msg" hidden><h3>Screen profiles</h3><p>Create a profile for each way you use your screens. You can add as many as you like.</p></div>
+        <div class="setup-msg" hidden><h3>Choose how it looks</h3><p>Auto turns dark in the evening.</p></div>
+        <div class="setup-msg" hidden><h3>Sound and startup</h3><p>Choose what TV Home does on this PC.</p></div>
+        <div class="setup-msg" hidden><h3>You're all set</h3><p>Press Finish to start watching.</p></div>
+        <button data-nav id="suNext" class="setup-go">Continue</button>
+        <button data-nav id="suFinish" class="setup-go" hidden>Finish</button>
+      </div>
+      <footer class="setup-foot">
+        <span class="hint"><i class="dpad" aria-hidden="true">✚</i><span>Navigate</span></span>
+        <span class="hint"><i class="pad-a">A</i><span>Select</span></span>
+        <button id="suBack" class="hint" tabindex="-1" hidden><i class="pad-b">B</i><span>Back</span></button>
+        <button data-nav id="suSkip" class="hint skip">Skip setup</button>
+      </footer>
+    </div>
+  </div>
+
+  <div id="users" class="overlay center" hidden>
+    <div class="panel dialog">
+      <h2>Who's watching?</h2>
+      <div id="userRow"></div>
+    </div>
+  </div>
+  <div id="userEdit" class="overlay center" hidden>
+    <div class="panel dialog">
+      <h2 id="userEditTitle">Add a user</h2>
+      <label class="field"><span>Name</span><input id="userInput" data-nav type="text" maxlength="20" autocomplete="off" spellcheck="false"></label>
+      <button class="wide toggle" data-nav id="userIsDef" aria-pressed="false"><span>Default profile: open automatically on start</span><i class="sw"></i></button>
+      <div class="actions">
+        <button data-nav id="userSave" class="primary">Save</button>
+        <button data-nav id="userCancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / edit app -->
+  <div id="editor" class="overlay center" hidden>
+    <div class="panel dialog">
+      <h2 id="edTitle">Add an app</h2>
+      <label class="field"><span>Name</span><input id="edName" data-nav type="text" placeholder="e.g. Crunchyroll" autocomplete="off"></label>
+
+      <div class="field"><span>Opens in</span>
+        <div class="seg wrap" id="segType">
+          <button data-nav data-v="browser">Web browser</button>
+          <button data-nav data-v="exe">Windows program</button>
+          <button data-nav data-v="uri">App link</button>
+        </div>
+        <div class="note" id="typeNote"></div>
+      </div>
+
+      <label class="field"><span id="edTargetLabel">Web address</span>
+        <div class="inline">
+          <input id="edTarget" data-nav type="text" placeholder="https://" autocomplete="off" spellcheck="false">
+          <button data-nav id="edBrowse" class="small">Browse…</button>
+        </div>
+      </label>
+
+      <div class="field"><span>Tile picture</span>
+        <div class="img-row">
+          <div id="edPreview" class="img-preview"></div>
+          <div class="img-btns">
+            <button data-nav id="edPickImg" class="small">Choose picture…</button>
+            <button data-nav id="edClearImg" class="small">Remove picture</button>
+          </div>
+        </div>
+        <div class="seg" id="segImgMode">
+          <button data-nav data-v="fill">Fill the whole tile</button>
+          <button data-nav data-v="icon">Use as the icon</button>
+        </div>
+        <div class="note">A picture (PNG, JPG, WebP, GIF, BMP, ICO), or a shortcut or program to use its icon. "Fill the whole tile" looks best with a wide picture, like a poster or a screenshot.</div>
+      </div>
+
+      <div class="field"><span>Tile color</span>
+        <div class="swatches" id="swatches"></div>
+      </div>
+      <input type="file" id="imgFile" accept="image/*" hidden>
+
+      <div class="actions">
+        <button data-nav id="edSave" class="primary">Save</button>
+        <button data-nav id="edDelete" class="danger">Remove</button>
+        <button data-nav id="edCancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div id="search" class="overlay center" hidden>
+    <div class="panel dialog">
+      <h2>Search</h2>
+      <input id="searchInput" data-nav type="text" placeholder="What do you want to watch?" autocomplete="off">
+      <div class="actions">
+        <button data-nav class="primary" data-engine="youtube">Search YouTube</button>
+        <button data-nav data-engine="web">Search the web</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen editor -->
+  <div id="screenEditor" class="overlay center" hidden>
+    <div class="panel dialog games" style="width:min(1100px,94vw)">
+      <h2>Screens</h2>
+      <div id="seStage" style="position:relative;height:300px;margin:0 0 12px;border-radius:12px;background:rgba(0,0,0,.28);overflow:hidden;touch-action:none"></div>
+      <p id="seNote" style="margin:0 0 8px;opacity:.75" aria-live="polite"></p>
+      <div class="actions" style="justify-content:space-between;margin:0 0 8px">
+        <button data-nav id="seDetect">Detect / re-enable screens</button>
+        <span class="actions" style="margin:0"><button data-nav id="seReset">Revert</button><button data-nav class="primary" id="seApply">Apply</button></span>
+      </div>
+      <div class="actions" style="justify-content:space-between;margin:0 0 8px">
+        <span class="actions" style="margin:0">
+          <button data-nav id="seResP" aria-label="Lower resolution">◀</button><button data-nav id="seRes" style="min-width:170px">–</button><button data-nav id="seResN" aria-label="Higher resolution">▶</button>
+          <button data-nav id="seHzP" aria-label="Lower refresh rate">◀</button><button data-nav id="seHz" style="min-width:110px">–</button><button data-nav id="seHzN" aria-label="Higher refresh rate">▶</button>
+          <button data-nav id="seOri">Landscape</button>
+        </span>
+        <span class="actions" style="margin:0"><button data-nav id="sePrimary">Set as primary</button><button data-nav id="seOff">Disable</button></span>
+      </div>
+      <div class="actions" style="justify-content:space-between;margin:0 0 8px">
+        <input id="seName" data-nav type="text" placeholder="Profile name" autocomplete="off" spellcheck="false" style="flex:1;min-width:150px;width:auto">
+        <button data-nav class="danger" id="seDelete" hidden>Delete</button>
+        <button data-nav id="shKey">Shortcut: none</button>
+        <button data-nav class="primary" id="seSave">Save as profile</button>
+      </div>
+      <div id="seKeep" hidden class="actions" style="margin:8px 0 0">
+        <span id="seKeepText" style="flex:1"></span>
+        <button data-nav class="primary" id="seKeepYes">Keep</button><button data-nav id="seKeepNo">Undo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install Steam games -->
+  <div id="install" class="overlay center" hidden>
+    <div class="panel dialog games">
+      <h2>Install games</h2>
+      <p id="installNote" style="margin:-8px 0 14px;opacity:.75"></p>
+      <div class="actions" style="margin:0 0 12px">
+        <input id="installId" data-nav type="text" placeholder="Search your Steam library" autocomplete="off" style="flex:1;min-width:260px;width:auto">
+        <button data-nav class="primary" id="installGo">Search</button>
+        <button data-nav id="unToggle" class="danger">Uninstall games</button>
+      </div>
+      <div id="dl" hidden style="margin:0 0 16px">
+        <p id="dlText" aria-live="polite"></p>
+        <progress id="dlBar" max="100" style="width:100%"></progress>
+        <div id="dlAuth" hidden>
+          <p style="opacity:.75">Your password is used once and not saved by TV Home.</p>
+          <div class="actions">
+            <input id="dlUser" data-nav type="text" autocomplete="off" style="flex:1;min-width:200px;width:auto" placeholder="Steam account name">
+            <input id="dlPass" data-nav type="password" autocomplete="off" style="flex:1;min-width:200px;width:auto" placeholder="Password">
+            <input id="dlCode" data-nav type="text" autocomplete="off" style="flex:1;min-width:200px;width:auto" placeholder="Steam Guard code (if you have one)">
+            <button data-nav class="primary" id="dlSign">Sign in and install</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button data-nav class="primary" id="dlPlay" hidden>▶ Play</button>
+          <button data-nav id="dlRetry" hidden>Retry</button>
+          <button data-nav id="dlCancel" hidden>Cancel</button>
+        </div>
+      </div>
+      <div id="installKeyRow" class="actions" style="margin:0 0 12px" hidden>
+        <input id="installKey" data-nav type="password" placeholder="Steam Web API key (steamcommunity.com/dev/apikey)" autocomplete="off" style="flex:1;min-width:260px;width:auto">
+        <button data-nav id="installKeySave">Save key</button>
+      </div>
+      <div id="installGrid" class="game-grid"></div>
+      <div id="unList" class="game-grid" hidden></div>
+    </div>
+  </div>
+
+  <!-- On-screen keyboard -->
+  <div id="osk" class="overlay bottom" hidden>
+    <div class="panel osk">
+      <div id="oskPreview" class="osk-preview"></div>
+      <div id="oskKeys"></div>
+    </div>
+  </div>
+
+  <div id="splash" aria-hidden="true"><div class="splash-badge"></div><div class="splash-name"></div></div>
+  <div id="toast" role="status"></div>
+  <div id="dropHint" aria-hidden="true"><div>Drop a shortcut or program to add it as an app</div></div>
+
+  <script src="i18n.js"></script>
+  <script src="sfx.js"></script>
+  <script src="wallpaper.js"></script>
+  <button id="dlPill" data-nav hidden></button>
+  <script src="app.js"></script>
+  <script src="steam-ui.js"></script>
+  <script src="screens-ui.js"></script>
+  <script src="screen-editor.js"></script>
+  <script src="profiles.js"></script>
+  <script src="setup.js"></script>
+</body>
+</html>
