@@ -1,16 +1,60 @@
-# TV Home
+# CouchView
 
-A TV-style home screen for Windows, with controller support.
+**Turn your Windows PC into a TV.** A full-screen home for your apps and Steam games, made to be used from the sofa with a controller. Mouse and keyboard work too.
 
-## Features
+![CouchView home screen with apps](screenshots/apps.png)
 
-- Apps and Steam games on one home screen
-- Controller navigation and an in-game menu on the Xbox button
-- Users, each with their own apps and settings
-- Screen profiles for switching display layouts
+## Your games, front and center
+
+Installed Steam games get their own page with cover art. Press **LB** / **RB** to switch between Apps and Games.
+
+![Games page](screenshots/games.png)
+
+## A profile for everyone
+
+Each person has their own apps, look, sound and controller settings.
+
+![Who's watching screen](screenshots/profiles.png)
+
+## Switch screen layouts
+
+Arrange your monitors, choose resolution and refresh rate, and save the layout as a profile. Switch to it from CouchView or with a shortcut.
+
+![Screen profile editor](screenshots/screens.png)
+
+## Ready in a minute
+
+A short first-time setup covers language, controller, screens, appearance, startup and browser.
+
+![First-time setup](screenshots/setup.png)
+
+## More features
+
+- **In-game menu:** press the Xbox button to pause a game or app, then resume, go Home or exit
+- **CouchBrowse:** install the [controller-friendly browser](https://github.com/Harzon/CouchBrowse) during setup
+- **7 languages:** English, العربية, Español, Français, Deutsch, Türkçe and Русский
+- **Light, dark or auto** appearance, with changing wallpapers
+- **Sleep or shut down** your PC from Settings
+- **Updates** from inside the app
+
+## Controls
+
+| Button | Action |
+|---|---|
+| A | Open |
+| B | Back |
+| X | Search |
+| Menu | Settings |
+| LB / RB | Apps / Games |
+| Xbox | In-game menu |
+| Xbox twice | Switch screen profile and open CouchView |
 
 ## Run from source
 
-Requires [Node.js](https://nodejs.org) on Windows.
+Needs Windows 10 or 11 and [Node.js](https://nodejs.org).
 
-    npx electron .
+```
+npx electron .
+```
+
+Wallpapers are from [Unsplash](https://unsplash.com).
