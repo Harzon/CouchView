@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; connect-src 'self' https://api.unsplash.com; style-src 'self' 'unsafe-inline'; script-src 'self'">
-<title>TV Home</title>
+<title>CouchView</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="glyphs.css">
 </head>
 <body>
   <div id="wall" aria-hidden="true"></div>
@@ -38,11 +39,11 @@
       <span id="credit" class="credit"></span>
       <span id="padName" class="pad-name"></span>
       <span id="hintResume" hidden><b class="g gm">Xbox</b>Back to app</span>
-      <span><b class="g gm gw">LB</b><b class="g gm gw">RB</b>Apps / Games</span>
-      <span><b class="g ga">A</b>Open</span>
-      <span><b class="g gb">B</b>Back</span>
-      <span><b class="g gx">X</b>Search</span>
-      <span><b class="g gm">≡</b>Settings</span>
+      <span><i class="pg pg-lb" role="img" aria-label="LB"></i><i class="pg pg-rb" role="img" aria-label="RB"></i>Apps / Games</span>
+      <span><i class="pg pg-a" role="img" aria-label="A"></i>Open</span>
+      <span><i class="pg pg-b" role="img" aria-label="B"></i>Back</span>
+      <span><i class="pg pg-x" role="img" aria-label="X"></i>Search</span>
+      <span><i class="pg pg-menu" role="img" aria-label="Menu"></i>Settings</span>
     </footer>
   </div>
 
@@ -98,9 +99,9 @@
           <div class="note">Press any button on a controller if it is not listed.</div>
           <div class="label" style="margin-top:22px">Xbox button</div>
           <button class="wide toggle" data-nav id="btnPadMenu" aria-pressed="true" hidden><span>In-game menu</span><i class="sw"></i></button>
-          <div class="note" id="padMenuNote" hidden>On: one press in a game or app started from TV Home pauses it and shows the menu. Off: one press only opens TV Home.</div>
+          <div class="note" id="padMenuNote" hidden>On: one press in a game or app started from CouchView pauses it and shows the menu. Off: one press only opens CouchView.</div>
           <button class="wide" data-nav id="xboxProfile" hidden></button>
-          <div class="note">Press twice to switch and open TV Home; press twice again to switch back.</div>
+          <div class="note">Press twice to switch and open CouchView; press twice again to switch back.</div>
           <div class="label" style="margin-top:22px">Scrolling speed when held</div>
           <div class="seg" id="segPadSpeed">
             <button data-nav data-v="slow">Slow</button>
@@ -166,8 +167,9 @@
           <button data-nav data-v="24">24-hour</button>
           <button data-nav data-v="12">12-hour</button>
         </div>
-        <button class="wide toggle" data-nav id="btnStartup"><span>Open TV Home when Windows starts</span><i class="sw"></i></button>
+        <button class="wide toggle" data-nav id="btnStartup"><span>Open CouchView when Windows starts</span><i class="sw"></i></button>
         <button class="wide toggle" data-nav id="btnTrayStartup"><span>Start with Windows in the tray</span><i class="sw"></i></button>
+        <button class="wide" data-nav id="btnUpdate">Check for updates</button>
         <button class="wide" data-nav id="btnSetup">Run setup again</button>
         <button class="wide" data-nav id="btnFull">Toggle full screen (F11)</button>
         </div>
@@ -175,8 +177,10 @@
 
       <div class="set-foot">
         <button class="wide tray-btn" data-nav id="btnTray">Close to tray</button>
-        <button class="wide danger" data-nav id="btnQuit">Exit TV Home</button>
+        <button class="wide danger" data-nav id="btnQuit">Exit CouchView</button>
+        <button class="wide" data-nav id="btnSleep">Sleep</button>
         <button class="wide" data-nav id="btnShutdown">Shut down PC</button>
+        <div class="set-info" id="setInfo" hidden><div id="infoApp"></div><div id="infoPc"></div></div>
       </div>
     </div>
   </div>
@@ -222,37 +226,56 @@
           <div class="setup-label">Sound and startup</div>
           <button data-nav class="row toggle" id="suSound" aria-pressed="false"><span>Sound effects</span><i class="sw" aria-hidden="true"></i></button>
           <div id="suStartup">
-          <button data-nav class="row toggle" id="suOpen" aria-pressed="false"><span>Open TV Home when Windows starts</span><i class="sw" aria-hidden="true"></i></button>
+          <button data-nav class="row toggle" id="suOpen" aria-pressed="false"><span>Open CouchView when Windows starts</span><i class="sw" aria-hidden="true"></i></button>
           <button data-nav class="row toggle" id="suTray" aria-pressed="false"><span>Start with Windows in the tray</span><i class="sw" aria-hidden="true"></i></button>
           </div>
+        </section>
+        <section class="setup-page" data-title="Recommended Browser" id="suBrowserPage" hidden>
+          <div class="setup-label">CouchBrowse</div>
+          <p class="setup-about">A web browser you can use from the sofa with your controller. It has an on-screen keyboard and blocks ads and pop-ups.</p>
+          <button data-nav class="row" id="suCouchGet">Download</button>
+          <button data-nav class="row" id="suCouchLater">Later</button>
+          <p class="setup-about" id="suCouchNote" role="status"></p>
         </section>
         <section class="setup-page" data-title="Setup complete" hidden>
           <div class="setup-label">Controls</div>
           <dl class="setup-keys">
-            <dt>A</dt><dd>Open</dd>
-            <dt>B</dt><dd>Back</dd>
-            <dt>X</dt><dd>Search</dd>
-            <dt>≡</dt><dd>Settings</dd>
-            <dt>LB RB</dt><dd>Apps / Games</dd>
+            <dt><i class="pg pg-a" role="img" aria-label="A"></i></dt><dd>Open</dd>
+            <dt><i class="pg pg-b" role="img" aria-label="B"></i></dt><dd>Back</dd>
+            <dt><i class="pg pg-x" role="img" aria-label="X"></i></dt><dd>Search</dd>
+            <dt><i class="pg pg-menu" role="img" aria-label="Menu"></i></dt><dd>Settings</dd>
+            <dt><i class="pg pg-lb" role="img" aria-label="LB"></i> <i class="pg pg-rb" role="img" aria-label="RB"></i></dt><dd>Apps / Games</dd>
           </dl>
         </section>
       </div>
       <div class="setup-right">
         <div class="setup-msg" hidden><h3>Hello!</h3><p>Welcome. Press Continue to set up your TV.</p></div>
-        <div class="setup-msg" hidden><h3>In-game menu</h3><p>Press the Xbox button in a game or app started from TV Home to pause it, then resume, go Home or exit.</p></div>
+        <div class="setup-msg" hidden><h3>In-game menu</h3><p>Press the Xbox button in a game or app started from CouchView to pause it, then resume, go Home or exit.</p></div>
         <div class="setup-msg" hidden><h3>Screen profiles</h3><p>Create a profile for each way you use your screens. You can add as many as you like.</p></div>
         <div class="setup-msg" hidden><h3>Choose how it looks</h3><p>Auto turns dark in the evening.</p></div>
-        <div class="setup-msg" hidden><h3>Sound and startup</h3><p>Choose what TV Home does on this PC.</p></div>
+        <div class="setup-msg" hidden><h3>Sound and startup</h3><p>Choose what CouchView does on this PC.</p></div>
+        <div class="setup-msg" hidden><h3>Recommended browser</h3><p>Download CouchBrowse to open your web apps in it, or choose Later.</p></div>
         <div class="setup-msg" hidden><h3>You're all set</h3><p>Press Finish to start watching.</p></div>
         <button data-nav id="suNext" class="setup-go">Continue</button>
         <button data-nav id="suFinish" class="setup-go" hidden>Finish</button>
       </div>
       <footer class="setup-foot">
-        <span class="hint"><i class="dpad" aria-hidden="true">✚</i><span>Navigate</span></span>
-        <span class="hint"><i class="pad-a">A</i><span>Select</span></span>
-        <button id="suBack" class="hint" tabindex="-1" hidden><i class="pad-b">B</i><span>Back</span></button>
+        <span class="hint"><i class="pg pg-dpad" aria-hidden="true"></i><span>Navigate</span></span>
+        <span class="hint"><i class="pg pg-a" role="img" aria-label="A"></i><span>Select</span></span>
+        <button id="suBack" class="hint" tabindex="-1" hidden><i class="pg pg-b" role="img" aria-label="B"></i><span>Back</span></button>
         <button data-nav id="suSkip" class="hint skip">Skip setup</button>
       </footer>
+    </div>
+  </div>
+
+  <div id="updatePop" class="overlay center" hidden>
+    <div class="panel dialog">
+      <h2>Update available</h2>
+      <p id="updatePopText"></p>
+      <div class="pop-row">
+      <button class="wide primary" data-nav id="btnPopUpdate">Update now</button>
+      <button class="wide" data-nav id="btnPopLater">Later</button>
+      </div>
     </div>
   </div>
 
@@ -381,7 +404,7 @@
         <p id="dlText" aria-live="polite"></p>
         <progress id="dlBar" max="100" style="width:100%"></progress>
         <div id="dlAuth" hidden>
-          <p style="opacity:.75">Your password is used once and not saved by TV Home.</p>
+          <p style="opacity:.75">Your password is used once and not saved by CouchView.</p>
           <div class="actions">
             <input id="dlUser" data-nav type="text" autocomplete="off" style="flex:1;min-width:200px;width:auto" placeholder="Steam account name">
             <input id="dlPass" data-nav type="password" autocomplete="off" style="flex:1;min-width:200px;width:auto" placeholder="Password">

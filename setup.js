@@ -29,11 +29,13 @@
     msgs.forEach((m, i) => { m.hidden = i !== step; });
     q('#suBack').hidden = step === 0;
     q('#suSkip').hidden = step === last;
-    q('#suNext').hidden = step === last;
+    // the browser page has its own two buttons, until the download is done
+    const browser = pages[step].id === 'suBrowserPage';
+    q('#suNext').hidden = step === last || (browser && !couchDone);
     q('#suFinish').hidden = step !== last;
     q('#suTitle').textContent = pages[step].dataset.title;
     const go = q(step === last ? '#suFinish' : '#suNext');
-    const first = onContinue ? go : chosenIn(pages[step]) || go;
+    const first = onContinue && !go.hidden ? go : chosenIn(pages[step]) || go;
     first.focus({ preventScroll: true });
     first.scrollIntoView({ block: 'nearest' });
   }
@@ -43,13 +45,33 @@
   function move(dir, cur) {
     const go = q(step === last ? '#suFinish' : '#suNext'), page = pages[step];
     const pair = cur.closest('.pair');
-    if (dir === 'right' && page.contains(cur) && !(pair && cur.nextElementSibling)) { go.focus(); return true; }
+    if (dir === 'right' && !go.hidden && page.contains(cur) && !(pair && cur.nextElementSibling)) { go.focus(); return true; }
     if (dir === 'left' && cur === go) {
       const to = chosenIn(page);
       if (to) { to.focus(); to.scrollIntoView({ block: 'nearest' }); return true; }
     }
     return false;
   }
+  // recommended browser: download CouchBrowse and open web apps in it
+  let couchDone = false, couchBusy = false;
+  const note = (t) => { q('#suCouchNote').textContent = t; };
+  if (host && host.onCouchProgress) host.onCouchProgress((p) => { if (couchBusy) note(p > 100 ? 'Unzipping…' : `Downloading… ${p}%`); });
+  q('#suCouchGet').onclick = async () => {
+    if (couchBusy || couchDone) return;
+    if (!host || !host.couchInstall) return note('CouchBrowse can only be installed on Windows.');
+    couchBusy = true; q('#suCouchGet').setAttribute('aria-disabled', 'true'); note('Downloading…');
+    let r;
+    try { r = await host.couchInstall(); } catch { r = null; }
+    couchBusy = false; q('#suCouchGet').removeAttribute('aria-disabled');
+    if (!r || !r.path) return note((r && r.error) || 'The download failed. Check your internet connection and try again.');
+    cfg.browser = { id: 'custom', path: r.path }; save(); showBrowser();
+    couchDone = true;
+    note('CouchBrowse is now your browser in CouchView.');
+    q('#suCouchGet').textContent = 'Installed ✓';
+    q('#suCouchLater').hidden = true;
+    if (!box.hidden && pages[step].id === 'suBrowserPage') { q('#suNext').hidden = false; q('#suNext').focus(); }
+  };
+  q('#suCouchLater').onclick = () => show(step + 1);
   async function paintScreens() {
     const list = q('#suScreens'), can = !!(host && host.screensList);
     q('#suNewScreen').hidden = !can;

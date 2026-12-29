@@ -7,7 +7,7 @@
   h.padGetMenu().then((on) => pm.setAttribute('aria-pressed', String(on)));
   pm.onclick = async () => pm.setAttribute('aria-pressed', String(await h.padSetMenu(pm.getAttribute('aria-pressed') !== 'true')));
   let profiles = [], xbox = null;
-  const xlabel = () => { const p = profiles.find((x) => x.id === xbox); xb.textContent = xbox === '__cycle' ? 'Xbox double-press: switch between all profiles' : p ? 'Xbox double-press: switch to ' + p.name : 'Xbox double-press: only open TV Home'; };
+  const xlabel = () => { const p = profiles.find((x) => x.id === xbox); xb.textContent = xbox === '__cycle' ? 'Xbox double-press: switch between all profiles' : p ? 'Xbox double-press: switch to ' + p.name : 'Xbox double-press: only open CouchView'; };
   function draw() {
     list.textContent = '';
     profiles.forEach((p) => {

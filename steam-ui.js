@@ -1,4 +1,4 @@
-// Install status, sign-in and Play button, all inside TV Home.
+// Install status, sign-in and Play button, all inside CouchView.
 (() => {
   const h = window.tvhost; if (!h || !h.onSteamState) return;
   const q = (s) => document.querySelector(s);
@@ -91,4 +91,76 @@
     const err = window.tvhost ? await window.tvhost.shutdownPc() : 'Shutting down only works in the app.';
     if (err) toast(err);
   };
+})();
+
+// Sleep, and the few facts shown at the bottom of Settings.
+(() => {
+  const q = (s) => document.querySelector(s);
+  q('#btnSleep').onclick = async () => {
+    const err = window.tvhost ? await window.tvhost.sleepPc() : 'Sleep only works in the app.';
+    if (err) toast(err);
+  };
+  if (window.tvhost && window.tvhost.appInfo) window.tvhost.appInfo().then((i) => {
+    q('#infoApp').textContent = `CouchView ${i.version}`;
+    q('#infoPc').textContent = `${i.pc} · ${i.system}`;
+    q('#setInfo').hidden = false;
+  }).catch(() => {});
+})();
+// On short screens, reaching the last button also scrolls the facts under it into view (they can't be selected).
+document.querySelector('#btnShutdown').addEventListener('focus', () => setTimeout(() => document.querySelector('#setInfo').scrollIntoView({ block: 'nearest' })));
+
+// Updates: the button checks GitHub; when there is a newer version, pressing it again installs it.
+(() => {
+  const b = document.querySelector('#btnUpdate'), host = window.tvhost;
+  let ready = '', busy = false;
+  const offer = (v) => { ready = v; b.textContent = `Update to ${v}`; };
+  if (host && host.onUpdateProgress) host.onUpdateProgress((p) => { if (busy) b.textContent = `Downloading… ${p}%`; });
+  b.onclick = async () => {
+    if (busy) return;
+    if (!host || !host.updateCheck) return toast('Updates only work in the app.');
+    busy = true;
+    if (ready) {
+      b.textContent = 'Downloading…';
+      const err = await host.updateInstall().catch(() => 'The update failed. Check your internet connection and try again.');
+      if (err) { toast(err); busy = false; offer(ready); } else b.textContent = 'Restarting…';
+      return;
+    }
+    b.textContent = 'Checking…';
+    const r = await host.updateCheck().catch(() => ({ error: true }));
+    busy = false;
+    b.textContent = 'Check for updates';
+    if (r.version) offer(r.version);
+    else toast(r.latest ? 'CouchView is up to date.' : r.none ? 'No updates have been published yet.' : "Couldn't check for updates.");
+  };
+  // Once a profile is open (and setup is finished) a newer version is offered in a pop-up, once per start.
+  const pop = document.querySelector('#updatePop'), now = document.querySelector('#btnPopUpdate'), later = document.querySelector('#btnPopLater');
+  now.onclick = async () => {
+    if (busy) return;
+    busy = true; now.textContent = 'Downloading…';
+    const err = await host.updateInstall().catch(() => 'The update failed. Check your internet connection and try again.');
+    if (err) { toast(err); busy = false; now.textContent = 'Update now'; offer(ready); } else now.textContent = 'Restarting…';
+  };
+  later.onclick = () => closeTop();
+  if (host && host.onUpdateProgress) host.onUpdateProgress((p) => { if (busy && !pop.hidden) now.textContent = `Downloading… ${p}%`; });
+  const opened = () => {
+    try { return !!(sessionStorage.getItem('tvhome.chosen') && localStorage.getItem('tvhome.setupDone')) && !profileLock && !overlayStack.length; } catch { return false; }
+  };
+  const seen = () => { try { return !!sessionStorage.getItem('tvhome.updateSeen'); } catch { return false; } };
+  if (host && host.updateCheck && !seen()) {
+    const wait = setInterval(async () => {
+      if (!opened()) return;
+      clearInterval(wait);
+      const r = await host.updateCheck().catch(() => null);
+      if (!r || !r.version) return;
+      offer(r.version);
+      // don't cover a menu that was opened while GitHub was answering
+      const show = setInterval(() => {
+        if (!opened() || busy) return;
+        clearInterval(show);
+        try { sessionStorage.setItem('tvhome.updateSeen', '1'); } catch {}
+        document.querySelector('#updatePopText').textContent = `CouchView ${r.version} is ready to install.`;
+        openOverlay(pop, now);
+      }, 500);
+    }, 500);
+  }
 })();

@@ -1,5 +1,5 @@
 // User profiles. The profile in use keeps its settings in the usual place (tvhome.v1); the others wait in
-// tvhome.v1.<id>. Switching swaps them and reloads TV Home.
+// tvhome.v1.<id>. Switching swaps them and reloads CouchView.
 let profileLock = false; // true while the "Who's watching?" screen at start must be answered
 (() => {
   const q = (s) => document.querySelector(s), KEY = 'tvhome.profiles';
@@ -22,7 +22,7 @@ let profileLock = false; // true while the "Who's watching?" screen at start mus
     if (switching || !byId(id)) return;
     switching = true; setChosen();
     try {
-      // the two controller choices kept by Windows side of TV Home travel with the profile too
+      // the two controller choices kept by Windows side of CouchView travel with the profile too
       if (host && host.padGetMenu) cfg.inGameMenu = await host.padGetMenu();
       if (host && host.screensGetXbox) cfg.xboxProfile = await host.screensGetXbox();
       const old = data.active, raw = localStorage.getItem(STORE + '.' + id);

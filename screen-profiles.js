@@ -164,7 +164,7 @@ module.exports = ({ app, ipcMain, log, readSettings, writeSettings, refit, toast
     const r = hotkey === undefined ? {} : setHot(p.id, hotkey);
     return { list: list(), id: p.id, error: r.error || null }; });
 
-  // Global keyboard shortcuts: one per profile, they work even when TV Home is in the background
+  // Global keyboard shortcuts: one per profile, they work even when CouchView is in the background
   const ACCEL = /^((Ctrl|Alt|Shift|Super)\+)*(Ctrl\+|Alt\+|Shift\+|Super\+)?([A-Z0-9]|F([1-9]|1\d|2[0-4])|Up|Down|Left|Right|Space)$/;
   const okAccel = (a) => typeof a === 'string' && ACCEL.test(a) && (/^(.*\+)?F\d+$/.test(a) || /(Ctrl|Alt|Super)\+/.test(a));
   const runProfile = async (p) => { const e = await apply(p.id); toast(e || 'Screen profile: ' + p.name); };

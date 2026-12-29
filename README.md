@@ -51,10 +51,26 @@ A short first-time setup covers language, controller, screens, appearance, start
 
 ## Run from source
 
-Needs Windows 10 or 11 and [Node.js](https://nodejs.org).
+Needs Windows 10 or 11 and [Node.js](https://nodejs.org) 22.12 or newer.
 
 ```
-npx electron .
+npm install
+npm start
 ```
+
+## Build for Windows
+
+```
+npm run build
+```
+
+The app is written to `dist/CouchView-win32-x64`. Run `CouchView.exe` from there.
+
+## Publish an update
+
+1. Raise `version` in `package.json`.
+2. Run `npm run build`.
+3. Create a release tagged with the same version, such as `v1.0.1`.
+4. Attach `dist/CouchView-win32-x64/resources/app.asar` to it.
 
 Wallpapers are from [Unsplash](https://unsplash.com).

@@ -1,4 +1,4 @@
-/* Sound effects, made with the browser's audio engine (no sound files). Shared by TV Home and the in-game menu. */
+/* Sound effects, made with the browser's audio engine (no sound files). Shared by CouchView and the in-game menu. */
 window.SFX = (() => {
   let ctx = null, out = null, noiseBuf = null;
   let on = true, quietUntil = 0;

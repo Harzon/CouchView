@@ -1,7 +1,16 @@
 {
   "name": "tv-home",
   "productName": "TV Home",
-  "version": "1.15.0",
-  "description": "A TV-style home screen for Windows with controller support and dark mode",
-  "main": "main.js"
+  "version": "1.0.0",
+  "description": "CouchView: a TV-style home screen for Windows with controller support and dark mode",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-packager . CouchView --platform=win32 --arch=x64 --out=dist --icon=icon.ico --asar --overwrite --ignore=\"^/(dist|screenshots|README\\.md)\""
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.7.0"
+  }
 }
