@@ -1,6 +1,6 @@
 # TV Home
 
-A TV-style home screen for Windows, with controller support and dark mode.
+A TV-style home screen for Windows, with controller support.
 
 ## Features
 
